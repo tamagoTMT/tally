@@ -238,8 +238,9 @@
     "集計を依頼した"
   ];
 
+  // 金額の既定値は持たない。初回に設定パネルから入力する
   var DEFAULTS = {
-    limit: 20, t1: 9, t2: 31, t3: 4, subTarget: 35000, yearBudget: 600000, yearUsed: 0
+    limit: 20, t1: 9, t2: 31, t3: 4, subTarget: 0, yearBudget: 0, yearUsed: 0
   };
 
   function warn() {
@@ -466,13 +467,16 @@
     });
     document.getElementById("sub-total").textContent = fmt(total);
     var j = document.getElementById("sub-judge");
-    var target = data.subTarget;
-    if (total <= target) {
+    var target = num(data.subTarget, 0);
+    if (target <= 0) {
+      j.className = "judge";
+      j.textContent = "上限は設定から入力";
+    } else if (total <= target) {
       j.className = "judge ok";
-      j.textContent = "目標 " + fmt(target) + " 以内";
+      j.textContent = "上限 " + fmt(target) + " 以内";
     } else {
       j.className = "judge over";
-      j.textContent = "目標まで あと " + fmt(total - target);
+      j.textContent = "上限を " + fmt(total - target) + " 超過";
     }
   }
   document.getElementById("add-sub").addEventListener("click", function () {
@@ -529,12 +533,19 @@
     data.excs.forEach(function (x) { total += num(x.amt, 0); });
     document.getElementById("exc-total").textContent = fmt(total);
     var consumed = num(data.yearUsed, 0) + total;
-    var left = data.yearBudget - consumed;
-    document.getElementById("exc-left").textContent = fmt(left);
+    var budget = num(data.yearBudget, 0);
     var j = document.getElementById("exc-judge");
+    if (budget <= 0) {
+      document.getElementById("exc-left").textContent = "—";
+      j.className = "judge";
+      j.textContent = "年間枠は設定から入力";
+      return;
+    }
+    var left = budget - consumed;
+    document.getElementById("exc-left").textContent = fmt(left);
     if (left >= 0) {
       j.className = "judge ok";
-      j.textContent = "枠 " + fmt(data.yearBudget) + " / 消化 " + fmt(consumed);
+      j.textContent = "枠 " + fmt(budget) + " / 消化 " + fmt(consumed);
     } else {
       j.className = "judge over";
       j.textContent = "枠を " + fmt(-left) + " 超過";
