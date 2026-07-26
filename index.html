@@ -28,78 +28,141 @@
   html { -webkit-text-size-adjust: 100%; }
   body {
     margin: 0;
-    padding: 1.5rem 1rem calc(3rem + env(safe-area-inset-bottom));
+    padding: 1.4rem 1rem calc(3rem + env(safe-area-inset-bottom));
     background: var(--bg); color: var(--fg);
     font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Noto Sans JP", sans-serif;
     font-size: 15px; line-height: 1.7;
   }
-  .wrap { max-width: 560px; margin: 0 auto; }
-  header { border-bottom: 2px solid var(--line-strong); padding-bottom: .7rem; margin-bottom: 1.1rem; }
-  h1 { font-size: 1.25rem; margin: 0; }
-  .sub { color: var(--muted); font-size: .78rem; }
-  h2 { font-size: .95rem; margin: 2rem 0 .6rem; padding-left: .5rem; border-left: 4px solid var(--accent); }
+  .wrap { max-width: 600px; margin: 0 auto; }
+  header { border-bottom: 2px solid var(--line-strong); padding-bottom: .7rem; margin-bottom: 1rem; }
+  h1 { font-size: 1.2rem; margin: 0; }
+  .sub { color: var(--muted); font-size: .76rem; }
+  h2 { font-size: .95rem; margin: 1.9rem 0 .55rem; padding-left: .5rem; border-left: 4px solid var(--accent); }
+  .hint { color: var(--muted); font-size: .78rem; margin: .3rem 0 .6rem; }
 
-  .status { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); margin: .9rem 0; }
-  .status > div { background: var(--bg); padding: .7rem .5rem; text-align: center; }
-  .status .lbl { color: var(--muted); font-size: .72rem; display: block; }
-  .status .val { font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+  input, select, textarea, button { font-family: inherit; }
+  input[type="text"], input[type="number"], input[type="month"], select, textarea {
+    font-size: 16px; padding: .45rem .5rem; background: var(--bg); color: var(--fg);
+    border: 1px solid var(--line-strong); width: 100%; border-radius: 0;
+  }
+  textarea { font-size: 13px; line-height: 1.5; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-  .pace { padding: .7rem .85rem; border: 1px solid var(--line); margin: .8rem 0; font-weight: 600; font-size: .9rem; }
+  .btn {
+    font-size: .84rem; padding: .5rem .9rem; background: var(--bg); color: var(--fg);
+    border: 1px solid var(--line-strong); cursor: pointer; touch-action: manipulation;
+  }
+  .btn:active { background: var(--panel); }
+  .btnrow { display: flex; gap: .5rem; flex-wrap: wrap; margin: .6rem 0; }
+
+  details { border: 1px solid var(--line); margin: .8rem 0; }
+  summary { padding: .6rem .8rem; cursor: pointer; font-weight: 600; font-size: .9rem; background: var(--panel); }
+  .dbody { padding: .8rem; }
+
+  .fields { display: grid; grid-template-columns: 1fr auto; gap: .5rem .7rem; align-items: center; }
+  .fields label { font-size: .85rem; }
+  .fields input { width: 6.5rem; text-align: right; }
+  .fields input[type="month"] { width: 9.5rem; text-align: left; }
+
+  .status { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); margin: .8rem 0; }
+  .status > div { background: var(--bg); padding: .65rem .4rem; text-align: center; }
+  .status .lbl { color: var(--muted); font-size: .71rem; display: block; }
+  .status .val { font-size: 1.45rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+  .pace { padding: .65rem .8rem; border: 1px solid var(--line); margin: .7rem 0; font-weight: 600; font-size: .88rem; }
   .pace.good { background: var(--ok-bg); border-color: var(--ok-line); color: var(--ok-fg); }
   .pace.bad { background: var(--alert-bg); border-color: var(--alert-line); color: var(--alert-fg); }
 
-  .grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 1rem 0; }
+  .grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin: .9rem 0; }
   .cell {
-    min-height: 62px; border: 1px solid var(--line-strong); background: var(--bg);
-    color: var(--muted); font-size: .85rem; font-weight: 600; cursor: pointer;
+    min-height: 60px; border: 1px solid var(--line-strong); background: var(--bg);
+    color: var(--muted); font-size: .84rem; font-weight: 600; cursor: pointer;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    font-family: inherit; line-height: 1.15; touch-action: manipulation;
-    -webkit-tap-highlight-color: transparent;
+    line-height: 1.15; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
   }
   .cell.used { background: var(--used); border-color: var(--used); color: var(--used-fg); }
-  .cell .d { font-size: .65rem; font-weight: 400; opacity: .9; margin-top: 3px; }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .cell .d { font-size: .64rem; font-weight: 400; opacity: .9; margin-top: 3px; }
 
-  .rules { border: 1px solid var(--line); }
-  .row { display: flex; align-items: center; gap: .7rem; padding: .7rem .8rem; border-bottom: 1px solid var(--line); }
+  .list { border: 1px solid var(--line); }
+  .row { display: flex; align-items: center; gap: .6rem; padding: .6rem .7rem; border-bottom: 1px solid var(--line); }
   .row:last-child { border-bottom: none; }
   .row .n { flex: 1; min-width: 0; }
-  .row .n b { display: block; font-size: .92rem; }
-  .row .n span { color: var(--muted); font-size: .76rem; }
-  .counter { display: flex; align-items: center; gap: .35rem; flex: none; }
+  .row .n b { display: block; font-size: .9rem; }
+  .row .n span { color: var(--muted); font-size: .75rem; }
+  .counter { display: flex; align-items: center; gap: .3rem; flex: none; }
   .counter button {
-    width: 2.5rem; height: 2.5rem; border: 1px solid var(--line-strong); background: var(--bg);
-    color: var(--fg); font-size: 1.2rem; cursor: pointer; font-family: inherit; line-height: 1;
+    width: 2.4rem; height: 2.4rem; border: 1px solid var(--line-strong); background: var(--bg);
+    color: var(--fg); font-size: 1.15rem; cursor: pointer; line-height: 1;
     display: flex; align-items: center; justify-content: center; touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
   }
-  .counter .c { min-width: 2rem; text-align: center; font-weight: 700; font-size: 1.1rem; font-variant-numeric: tabular-nums; }
+  .counter .c { min-width: 1.9rem; text-align: center; font-weight: 700; font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+  .counter .t { color: var(--muted); font-size: .72rem; min-width: 2.6rem; text-align: right; }
+
+  .item { display: grid; gap: .4rem; padding: .6rem .7rem; border-bottom: 1px solid var(--line); }
+  .item:last-child { border-bottom: none; }
+  .item .top { display: flex; gap: .5rem; align-items: center; }
+  .item .top input { flex: 1; }
+  .item .bot { display: flex; gap: .5rem; align-items: center; }
+  .item .bot input { width: 7rem; text-align: right; }
+  .item .bot select { flex: 1; }
+  .del {
+    flex: none; width: 2.2rem; height: 2.2rem; border: 1px solid var(--line-strong);
+    background: var(--bg); color: var(--muted); cursor: pointer; font-size: 1rem; line-height: 1;
+    display: flex; align-items: center; justify-content: center; touch-action: manipulation;
+  }
+
+  .total { display: flex; justify-content: space-between; align-items: baseline; gap: .6rem; padding: .65rem .7rem; background: var(--panel); border: 1px solid var(--line); border-top: none; font-size: .88rem; }
+  .total b { font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+  .judge { font-size: .8rem; }
+  .judge.ok { color: var(--ok-fg); }
+  .judge.over { color: var(--alert-fg); }
+
+  label.chk { display: flex; align-items: flex-start; gap: .6rem; padding: .55rem .7rem; border-bottom: 1px solid var(--line); cursor: pointer; font-size: .88rem; }
+  label.chk:last-child { border-bottom: none; }
+  label.chk input { width: 1.2rem; height: 1.2rem; flex: none; margin-top: .25rem; }
 
   .warn { background: var(--alert-bg); border: 1px solid var(--alert-line); padding: .8rem; margin: 1rem 0; font-size: .85rem; }
   .foot { margin-top: 2rem; padding-top: .9rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .76rem; }
-  .foot button {
-    font-family: inherit; font-size: .8rem; padding: .45rem .9rem; margin-top: .6rem;
-    background: var(--bg); color: var(--fg); border: 1px solid var(--line-strong); cursor: pointer;
-  }
+  .msg { font-size: .82rem; margin-top: .5rem; }
+  .msg.ok { color: var(--ok-fg); }
+  .msg.ng { color: var(--alert-fg); }
 </style>
 </head>
 <body>
 <div class="wrap">
 
 <header>
-  <h1>カウンター — 2026年8月</h1>
-  <div class="sub">記録はこの端末のブラウザ内にのみ保存されます</div>
+  <h1>カウンター</h1>
+  <div class="sub">記録はこの端末のブラウザ内にのみ保存されます。外部に送信されません</div>
 </header>
 
 <div id="storage-warn" class="warn" style="display:none">
   このブラウザでは記録を保存できません。プライベートモードを解除するか、別のブラウザで開いてください。
 </div>
 
-<h2>チャージ（上限20）</h2>
+<details id="settings">
+  <summary>設定（対象月・上限・目標）</summary>
+  <div class="dbody">
+    <div class="fields">
+      <label for="f-month">対象月</label><input type="month" id="f-month">
+      <label for="f-limit">チャージ上限（回）</label><input type="number" id="f-limit" min="1" max="60" inputmode="numeric">
+      <label for="f-t1">デリバリー 上限</label><input type="number" id="f-t1" min="0" inputmode="numeric">
+      <label for="f-t2">コンビニ 上限</label><input type="number" id="f-t2" min="0" inputmode="numeric">
+      <label for="f-t3">まとめ買い 下限</label><input type="number" id="f-t3" min="0" inputmode="numeric">
+      <label for="f-sub">サブスク 上限</label><input type="number" id="f-sub" min="0" inputmode="numeric">
+      <label for="f-year">例外出費 年間枠</label><input type="number" id="f-year" min="0" inputmode="numeric">
+      <label for="f-used">年間枠の消化済み</label><input type="number" id="f-used" min="0" inputmode="numeric">
+    </div>
+    <p class="hint">対象月を変えると、その月の記録に切り替わります。過去の月の記録は残ります。</p>
+  </div>
+</details>
+
+<h2>チャージ</h2>
 
 <div class="status">
   <div><span class="lbl">記録済み</span><span class="val" id="used">0</span></div>
-  <div><span class="lbl">残り</span><span class="val" id="left">20</span></div>
+  <div><span class="lbl">残り</span><span class="val" id="left">0</span></div>
   <div><span class="lbl">着地予測</span><span class="val" id="fc">—</span></div>
 </div>
 
@@ -108,25 +171,53 @@
 <div class="grid" id="grid"></div>
 
 <h2>行動</h2>
-
-<div class="rules">
+<div class="list">
   <div class="row">
-    <div class="n"><b>デリバリー</b><span>週2回まで / 月9回以下</span></div>
+    <div class="n"><b>デリバリー</b><span>週2回まで</span></div>
+    <span class="t" id="t-delivery"></span>
     <div class="counter" data-counter="delivery"><button type="button" data-delta="-1" aria-label="減らす">−</button><span class="c">0</span><button type="button" data-delta="1" aria-label="増やす">＋</button></div>
   </div>
   <div class="row">
-    <div class="n"><b>コンビニ</b><span>1日1回まで / 月31回以下</span></div>
+    <div class="n"><b>コンビニ</b><span>1日1回まで</span></div>
+    <span class="t" id="t-conveni"></span>
     <div class="counter" data-counter="conveni"><button type="button" data-delta="-1" aria-label="減らす">−</button><span class="c">0</span><button type="button" data-delta="1" aria-label="増やす">＋</button></div>
   </div>
   <div class="row">
-    <div class="n"><b>まとめ買い</b><span>週1回 / 月4回以上（多いほど良い）</span></div>
+    <div class="n"><b>まとめ買い</b><span>週1回。多いほど良い</span></div>
+    <span class="t" id="t-super"></span>
     <div class="counter" data-counter="super"><button type="button" data-delta="-1" aria-label="減らす">−</button><span class="c">0</span><button type="button" data-delta="1" aria-label="増やす">＋</button></div>
   </div>
 </div>
 
+<h2>サブスク棚卸し</h2>
+<p class="hint">月初に1回だけ。サービス名と月額を入れて判定を選びます。「継続」と「保留」の合計が集計されます。</p>
+<div class="list" id="subs"></div>
+<div class="total"><span>継続する分の合計</span><span><b id="sub-total">0</b> <span class="judge" id="sub-judge"></span></span></div>
+<div class="btnrow"><button type="button" class="btn" id="add-sub">行を追加</button></div>
+
+<h2>例外出費</h2>
+<p class="hint">旅行・レジャー・大型の買い物など、毎月は発生しない支出。月の予算とは別枠で管理します。</p>
+<div class="list" id="excs"></div>
+<div class="total"><span>今月の合計</span><span><b id="exc-total">0</b></span></div>
+<div class="total" style="border-top:none"><span>年間枠の残り</span><span><b id="exc-left">0</b> <span class="judge" id="exc-judge"></span></span></div>
+<div class="btnrow"><button type="button" class="btn" id="add-exc">行を追加</button></div>
+
+<h2>月末チェック</h2>
+<div class="list" id="checks"></div>
+
+<h2>データ</h2>
+<p class="hint">月末に下のテキストをコピーして渡すと、そのまま集計に使えます。別の端末へ移すときは、コピーした内容を貼り付けて「読み込む」を押します。</p>
+<textarea id="io" rows="5" spellcheck="false"></textarea>
+<div class="btnrow">
+  <button type="button" class="btn" id="btn-export">書き出す</button>
+  <button type="button" class="btn" id="btn-copy">コピー</button>
+  <button type="button" class="btn" id="btn-import">読み込む</button>
+  <button type="button" class="btn" id="btn-reset">今月をリセット</button>
+</div>
+<div class="msg" id="io-msg"></div>
+
 <div class="foot">
-  月末の集計は手元の記録で行います。このページは回数の記録だけを扱います。
-  <br><button type="button" id="reset">記録をリセット</button>
+  金額の内訳や明細はこのページでは扱いません。月末に手元のデータと突き合わせて集計します。
 </div>
 
 </div>
@@ -134,106 +225,178 @@
 <script>
 (function () {
   "use strict";
-  var KEY = "tally-2026-08";
-  var MAX = 20, YEAR = 2026, MONTH = 8, DAYS = 31;
-  var state = { charges: [], counters: {} };
+
+  var PREFIX = "tally:";
+  var SET_KEY = "tally:settings";
   var canSave = true;
+
+  var CHECKS = [
+    "家計簿アプリの明細をダウンロードした",
+    "決済アプリの取引履歴をダウンロードした",
+    "カードの利用明細をダウンロードした",
+    "3ファイルを所定のフォルダに置いた",
+    "集計を依頼した"
+  ];
+
+  var DEFAULTS = {
+    limit: 20, t1: 9, t2: 31, t3: 4, subTarget: 35000, yearBudget: 600000, yearUsed: 0
+  };
 
   function warn() {
     canSave = false;
     var w = document.getElementById("storage-warn");
     if (w) { w.style.display = "block"; }
   }
-  try {
-    var raw = localStorage.getItem(KEY);
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { warn(); return null; } }
+  function lsSet(k, v) { if (!canSave) { return; } try { localStorage.setItem(k, v); } catch (e) { warn(); } }
+
+  function thisMonth() {
+    var d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0");
+  }
+  function daysIn(ym) {
+    var p = ym.split("-");
+    return new Date(parseInt(p[0], 10), parseInt(p[1], 10), 0).getDate();
+  }
+
+  var settings = { month: thisMonth() };
+  (function loadSettings() {
+    var raw = lsGet(SET_KEY);
+    if (raw) { try { var s = JSON.parse(raw); if (s && typeof s === "object") { settings = s; } } catch (e) {} }
+    if (!settings.month) { settings.month = thisMonth(); }
+  })();
+  function saveSettings() { lsSet(SET_KEY, JSON.stringify(settings)); }
+
+  var data = null;
+  function monthKey() { return PREFIX + settings.month; }
+  function blank() {
+    return {
+      limit: DEFAULTS.limit, t1: DEFAULTS.t1, t2: DEFAULTS.t2, t3: DEFAULTS.t3,
+      subTarget: DEFAULTS.subTarget, yearBudget: DEFAULTS.yearBudget, yearUsed: DEFAULTS.yearUsed,
+      charges: [], counters: {}, subs: [], excs: [], checks: {}
+    };
+  }
+  function loadMonth() {
+    var raw = lsGet(monthKey());
+    var d = blank();
     if (raw) {
-      var p = JSON.parse(raw);
-      if (p && typeof p === "object") {
-        state.charges = Array.isArray(p.charges) ? p.charges : [];
-        state.counters = p.counters || {};
-      }
+      try {
+        var p = JSON.parse(raw);
+        if (p && typeof p === "object") {
+          Object.keys(d).forEach(function (k) { if (p[k] !== undefined && p[k] !== null) { d[k] = p[k]; } });
+        }
+      } catch (e) {}
     }
-  } catch (e) { warn(); }
-
-  function save() {
-    if (!canSave) { return; }
-    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { warn(); }
+    data = d;
   }
+  function saveMonth() { lsSet(monthKey(), JSON.stringify(data)); }
 
+  function num(v, fb) { var n = parseInt(v, 10); return isNaN(n) ? fb : n; }
+  function fmt(n) { return n.toLocaleString("ja-JP"); }
+
+  // ---------- settings panel ----------
+  var F = {
+    month: document.getElementById("f-month"), limit: document.getElementById("f-limit"),
+    t1: document.getElementById("f-t1"), t2: document.getElementById("f-t2"), t3: document.getElementById("f-t3"),
+    sub: document.getElementById("f-sub"), year: document.getElementById("f-year"), used: document.getElementById("f-used")
+  };
+  function fillSettings() {
+    F.month.value = settings.month;
+    F.limit.value = data.limit; F.t1.value = data.t1; F.t2.value = data.t2; F.t3.value = data.t3;
+    F.sub.value = data.subTarget; F.year.value = data.yearBudget; F.used.value = data.yearUsed;
+  }
+  F.month.addEventListener("change", function () {
+    if (!F.month.value) { return; }
+    settings.month = F.month.value;
+    saveSettings();
+    loadMonth();
+    renderAll();
+  });
+  [["limit", F.limit, 1], ["t1", F.t1, 0], ["t2", F.t2, 0], ["t3", F.t3, 0],
+   ["subTarget", F.sub, 0], ["yearBudget", F.year, 0], ["yearUsed", F.used, 0]].forEach(function (p) {
+    p[1].addEventListener("input", function () {
+      data[p[0]] = Math.max(p[2], num(p[1].value, data[p[0]]));
+      saveMonth();
+      renderAll();
+    });
+  });
+
+  // ---------- charges ----------
   var grid = document.getElementById("grid");
-  for (var i = 0; i < MAX; i++) {
-    var b = document.createElement("button");
-    b.type = "button";
-    b.className = "cell";
-    b.setAttribute("data-idx", String(i));
-    grid.appendChild(b);
-  }
-
-  function render() {
-    var cells = grid.querySelectorAll(".cell");
+  function renderCharges() {
+    var limit = data.limit;
+    grid.innerHTML = "";
     var used = 0;
-    for (var i = 0; i < cells.length; i++) {
-      var rec = state.charges[i], c = cells[i];
+    for (var i = 0; i < limit; i++) {
+      var rec = data.charges[i] || null;
       if (rec) { used++; }
-      c.className = "cell" + (rec ? " used" : "");
-      c.setAttribute("aria-pressed", rec ? "true" : "false");
-      c.innerHTML = "";
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "cell" + (rec ? " used" : "");
+      b.setAttribute("data-idx", String(i));
+      b.setAttribute("aria-pressed", rec ? "true" : "false");
       var n = document.createElement("span");
       n.textContent = String(i + 1);
-      c.appendChild(n);
+      b.appendChild(n);
       if (rec) {
         var d = document.createElement("span");
         d.className = "d";
         d.textContent = rec;
-        c.appendChild(d);
+        b.appendChild(d);
       }
+      grid.appendChild(b);
+    }
+    for (var j = limit; j < data.charges.length; j++) {
+      if (data.charges[j]) { used++; }
     }
     document.getElementById("used").textContent = String(used);
-    document.getElementById("left").textContent = String(MAX - used);
+    document.getElementById("left").textContent = String(Math.max(0, limit - used));
 
-    var now = new Date(), y = now.getFullYear(), m = now.getMonth() + 1;
     var pace = document.getElementById("pace"), fc = document.getElementById("fc");
-    if (y !== YEAR || m !== MONTH) {
+    var now = new Date();
+    var cur = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0");
+    if (cur !== settings.month) {
       pace.className = "pace";
-      pace.textContent = (y < YEAR || (y === YEAR && m < MONTH))
-        ? "8月がまだ始まっていません。"
-        : "8月は終了しました。";
+      pace.textContent = settings.month + " の記録を表示しています（今月ではありません）。";
       fc.textContent = "—";
       return;
     }
-    var day = now.getDate();
-    var allowed = Math.ceil(day * MAX / DAYS);
-    fc.textContent = String(Math.round(used * DAYS / day));
+    var day = now.getDate(), total = daysIn(settings.month);
+    var allowed = Math.ceil(day * limit / total);
+    fc.textContent = String(Math.round(used * total / day));
     if (used <= allowed) {
       pace.className = "pace good";
-      pace.textContent = "8月" + day + "日時点の目安は " + allowed + " 以内。現在 " + used + "。ペース内です。";
+      pace.textContent = day + "日時点の目安は " + allowed + " 以内。現在 " + used + "。ペース内です。";
     } else {
       pace.className = "pace bad";
-      pace.textContent = "8月" + day + "日時点の目安は " + allowed + " 以内。現在 " + used + " で " + (used - allowed) + " 超過。";
+      pace.textContent = day + "日時点の目安は " + allowed + " 以内。現在 " + used + " で " + (used - allowed) + " 超過。";
     }
   }
-
   grid.addEventListener("click", function (ev) {
     var c = ev.target.closest(".cell");
     if (!c) { return; }
-    var idx = parseInt(c.getAttribute("data-idx"), 10);
-    while (state.charges.length < MAX) { state.charges.push(null); }
-    if (state.charges[idx]) {
-      state.charges[idx] = null;
+    var idx = num(c.getAttribute("data-idx"), -1);
+    if (idx < 0) { return; }
+    while (data.charges.length <= idx) { data.charges.push(null); }
+    if (data.charges[idx]) {
+      data.charges[idx] = null;
     } else {
       var d = new Date();
-      state.charges[idx] = (d.getMonth() + 1) + "/" + d.getDate();
+      data.charges[idx] = (d.getMonth() + 1) + "/" + d.getDate();
     }
-    save();
-    render();
+    saveMonth();
+    renderCharges();
   });
 
+  // ---------- behaviour counters ----------
   function renderCounters() {
-    var list = document.querySelectorAll("[data-counter]");
-    for (var i = 0; i < list.length; i++) {
-      var name = list[i].getAttribute("data-counter");
-      list[i].querySelector(".c").textContent = String(state.counters[name] || 0);
-    }
+    var map = { delivery: ["t-delivery", data.t1, "以下"], conveni: ["t-conveni", data.t2, "以下"], super: ["t-super", data.t3, "以上"] };
+    Object.keys(map).forEach(function (k) {
+      var box = document.querySelector('[data-counter="' + k + '"]');
+      if (box) { box.querySelector(".c").textContent = String(data.counters[k] || 0); }
+      var t = document.getElementById(map[k][0]);
+      if (t) { t.textContent = "/ " + map[k][1] + map[k][2]; }
+    });
   }
   document.addEventListener("click", function (ev) {
     var btn = ev.target.closest("[data-delta]");
@@ -241,22 +404,232 @@
     var box = btn.closest("[data-counter]");
     if (!box) { return; }
     var name = box.getAttribute("data-counter");
-    var v = (state.counters[name] || 0) + parseInt(btn.getAttribute("data-delta"), 10);
-    if (v < 0) { v = 0; }
-    state.counters[name] = v;
-    save();
+    var v = (data.counters[name] || 0) + num(btn.getAttribute("data-delta"), 0);
+    data.counters[name] = Math.max(0, v);
+    saveMonth();
     renderCounters();
   });
 
-  document.getElementById("reset").addEventListener("click", function () {
-    if (!window.confirm("記録をすべて消します。よろしいですか。")) { return; }
-    state = { charges: [], counters: {} };
-    save();
-    location.reload();
+  // ---------- subscriptions ----------
+  var SUB_STATES = ["継続", "解約", "経費へ", "保留"];
+  var subsBox = document.getElementById("subs");
+  function renderSubs() {
+    subsBox.innerHTML = "";
+    if (data.subs.length === 0) {
+      var e = document.createElement("div");
+      e.className = "item";
+      e.innerHTML = '<span class="hint" style="margin:0">「行を追加」から契約中のサービスを登録してください。</span>';
+      subsBox.appendChild(e);
+    }
+    data.subs.forEach(function (s, i) {
+      var it = document.createElement("div");
+      it.className = "item";
+
+      var top = document.createElement("div");
+      top.className = "top";
+      var name = document.createElement("input");
+      name.type = "text"; name.placeholder = "サービス名"; name.value = s.name || "";
+      name.addEventListener("input", function () { data.subs[i].name = name.value; saveMonth(); });
+      var del = document.createElement("button");
+      del.type = "button"; del.className = "del"; del.textContent = "×";
+      del.setAttribute("aria-label", "削除");
+      del.addEventListener("click", function () {
+        if (!window.confirm("この行を削除します。")) { return; }
+        data.subs.splice(i, 1); saveMonth(); renderSubs();
+      });
+      top.appendChild(name); top.appendChild(del);
+
+      var bot = document.createElement("div");
+      bot.className = "bot";
+      var amt = document.createElement("input");
+      amt.type = "number"; amt.inputMode = "numeric"; amt.placeholder = "月額"; amt.value = (s.amt === 0 || s.amt) ? s.amt : "";
+      amt.addEventListener("input", function () { data.subs[i].amt = amt.value; saveMonth(); renderSubTotal(); });
+      var sel = document.createElement("select");
+      SUB_STATES.forEach(function (st) {
+        var o = document.createElement("option");
+        o.value = st; o.textContent = st; sel.appendChild(o);
+      });
+      sel.value = s.state || "継続";
+      sel.addEventListener("change", function () { data.subs[i].state = sel.value; saveMonth(); renderSubTotal(); });
+      bot.appendChild(amt); bot.appendChild(sel);
+
+      it.appendChild(top); it.appendChild(bot);
+      subsBox.appendChild(it);
+    });
+    renderSubTotal();
+  }
+  function renderSubTotal() {
+    var total = 0;
+    data.subs.forEach(function (s) {
+      var st = s.state || "継続";
+      if (st === "継続" || st === "保留") { total += num(s.amt, 0); }
+    });
+    document.getElementById("sub-total").textContent = fmt(total);
+    var j = document.getElementById("sub-judge");
+    var target = data.subTarget;
+    if (total <= target) {
+      j.className = "judge ok";
+      j.textContent = "目標 " + fmt(target) + " 以内";
+    } else {
+      j.className = "judge over";
+      j.textContent = "目標まで あと " + fmt(total - target);
+    }
+  }
+  document.getElementById("add-sub").addEventListener("click", function () {
+    data.subs.push({ name: "", amt: "", state: "継続" });
+    saveMonth(); renderSubs();
   });
 
-  render();
-  renderCounters();
+  // ---------- exceptions ----------
+  var excBox = document.getElementById("excs");
+  function renderExcs() {
+    excBox.innerHTML = "";
+    if (data.excs.length === 0) {
+      var e = document.createElement("div");
+      e.className = "item";
+      e.innerHTML = '<span class="hint" style="margin:0">大きな単発の支出があれば「行を追加」から記録します。</span>';
+      excBox.appendChild(e);
+    }
+    data.excs.forEach(function (x, i) {
+      var it = document.createElement("div");
+      it.className = "item";
+
+      var top = document.createElement("div");
+      top.className = "top";
+      var nm = document.createElement("input");
+      nm.type = "text"; nm.placeholder = "内容"; nm.value = x.name || "";
+      nm.addEventListener("input", function () { data.excs[i].name = nm.value; saveMonth(); });
+      var del = document.createElement("button");
+      del.type = "button"; del.className = "del"; del.textContent = "×";
+      del.setAttribute("aria-label", "削除");
+      del.addEventListener("click", function () {
+        if (!window.confirm("この行を削除します。")) { return; }
+        data.excs.splice(i, 1); saveMonth(); renderExcs();
+      });
+      top.appendChild(nm); top.appendChild(del);
+
+      var bot = document.createElement("div");
+      bot.className = "bot";
+      var dt = document.createElement("input");
+      dt.type = "text"; dt.placeholder = "8/15"; dt.value = x.date || "";
+      dt.style.width = "6rem"; dt.style.textAlign = "left";
+      dt.addEventListener("input", function () { data.excs[i].date = dt.value; saveMonth(); });
+      var amt = document.createElement("input");
+      amt.type = "number"; amt.inputMode = "numeric"; amt.placeholder = "金額"; amt.value = (x.amt === 0 || x.amt) ? x.amt : "";
+      amt.addEventListener("input", function () { data.excs[i].amt = amt.value; saveMonth(); renderExcTotal(); });
+      bot.appendChild(dt); bot.appendChild(amt);
+
+      it.appendChild(top); it.appendChild(bot);
+      excBox.appendChild(it);
+    });
+    renderExcTotal();
+  }
+  function renderExcTotal() {
+    var total = 0;
+    data.excs.forEach(function (x) { total += num(x.amt, 0); });
+    document.getElementById("exc-total").textContent = fmt(total);
+    var consumed = num(data.yearUsed, 0) + total;
+    var left = data.yearBudget - consumed;
+    document.getElementById("exc-left").textContent = fmt(left);
+    var j = document.getElementById("exc-judge");
+    if (left >= 0) {
+      j.className = "judge ok";
+      j.textContent = "枠 " + fmt(data.yearBudget) + " / 消化 " + fmt(consumed);
+    } else {
+      j.className = "judge over";
+      j.textContent = "枠を " + fmt(-left) + " 超過";
+    }
+  }
+  document.getElementById("add-exc").addEventListener("click", function () {
+    data.excs.push({ date: "", name: "", amt: "" });
+    saveMonth(); renderExcs();
+  });
+
+  // ---------- month-end checks ----------
+  var checksBox = document.getElementById("checks");
+  function renderChecks() {
+    checksBox.innerHTML = "";
+    CHECKS.forEach(function (t, i) {
+      var lab = document.createElement("label");
+      lab.className = "chk";
+      var cb = document.createElement("input");
+      cb.type = "checkbox";
+      cb.checked = !!data.checks[i];
+      cb.addEventListener("change", function () { data.checks[i] = cb.checked; saveMonth(); });
+      var sp = document.createElement("span");
+      sp.textContent = t;
+      lab.appendChild(cb); lab.appendChild(sp);
+      checksBox.appendChild(lab);
+    });
+  }
+
+  // ---------- import / export ----------
+  var io = document.getElementById("io"), ioMsg = document.getElementById("io-msg");
+  function msg(text, ok) {
+    ioMsg.textContent = text;
+    ioMsg.className = "msg " + (ok ? "ok" : "ng");
+  }
+  document.getElementById("btn-export").addEventListener("click", function () {
+    var out = { settings: settings, months: {} };
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf(PREFIX) === 0 && k !== SET_KEY) {
+          out.months[k.slice(PREFIX.length)] = JSON.parse(localStorage.getItem(k));
+        }
+      }
+    } catch (e) { msg("書き出しに失敗しました。", false); return; }
+    io.value = JSON.stringify(out);
+    msg("書き出しました。コピーして渡してください。", true);
+  });
+  document.getElementById("btn-copy").addEventListener("click", function () {
+    if (!io.value) { msg("先に「書き出す」を押してください。", false); return; }
+    io.select();
+    io.setSelectionRange(0, io.value.length);
+    var done = false;
+    try { done = document.execCommand("copy"); } catch (e) { done = false; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(io.value).then(function () { msg("コピーしました。", true); },
+        function () { msg(done ? "コピーしました。" : "コピーできませんでした。手動で選択してください。", done); });
+    } else {
+      msg(done ? "コピーしました。" : "コピーできませんでした。手動で選択してください。", done);
+    }
+  });
+  document.getElementById("btn-import").addEventListener("click", function () {
+    if (!io.value.trim()) { msg("貼り付けてから押してください。", false); return; }
+    var parsed;
+    try { parsed = JSON.parse(io.value); } catch (e) { msg("読み込めませんでした。内容が壊れています。", false); return; }
+    if (!parsed || typeof parsed !== "object" || !parsed.months) { msg("形式が違います。", false); return; }
+    if (!window.confirm("この端末の記録を、貼り付けた内容で置き換えます。よろしいですか。")) { return; }
+    try {
+      Object.keys(parsed.months).forEach(function (m) {
+        lsSet(PREFIX + m, JSON.stringify(parsed.months[m]));
+      });
+      if (parsed.settings && parsed.settings.month) { settings = parsed.settings; saveSettings(); }
+    } catch (e) { msg("読み込みに失敗しました。", false); return; }
+    loadMonth();
+    renderAll();
+    msg("読み込みました。", true);
+  });
+  document.getElementById("btn-reset").addEventListener("click", function () {
+    if (!window.confirm(settings.month + " の記録をすべて消します。よろしいですか。")) { return; }
+    data = blank();
+    saveMonth();
+    renderAll();
+    msg(settings.month + " をリセットしました。", true);
+  });
+
+  function renderAll() {
+    fillSettings();
+    renderCharges();
+    renderCounters();
+    renderSubs();
+    renderExcs();
+    renderChecks();
+  }
+
+  loadMonth();
+  renderAll();
 })();
 </script>
 </body>
